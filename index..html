@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>С 8 Марта, Родная!</title>
+    <style>
+        body {
+            background-color: #fff5f8;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            border: 2px solid #ff69b4;
+            z-index: 10;
+            max-width: 450px;
+        }
+        h1 { color: #d63384; font-size: 36px; margin-bottom: 15px; }
+        p { color: #444; font-size: 20px; line-height: 1.6; }
+        .heart {
+            position: absolute;
+            color: #ff1493;
+            font-size: 20px;
+            user-select: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+        .date-box { color: #ff69b4; font-weight: bold; margin-top: 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>С 8 Марта, Родная! 🌸</h1>
+    <p>Поздравляю тебя с этим замечательным праздником!</p>
+    <p>Ты самая лучшая, и я очень рад, что мы вместе. Пусть каждый твой день будет таким же солнечным и радостным, как эта весна! ❤️</p>
+    <div class="date-box">21.07.2025 ✨</div>
+</div>
+
+<script>
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        const particles = ['❤️', '💖', '🌸', '💕', '✨'];
+        heart.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+        heart.style.opacity = Math.random() * 0.5 + 0.5;
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 5000);
+    }
+    setInterval(createHeart, 200);
+
+    // Секретное сообщение в консоли для тебя
+    console.log("%cСистема взломана любовью! Удачного праздника, бро.", "color: #ff1493; font-size: 20px; font-weight: bold;");
+</script>
+
+</body>
+</html>
